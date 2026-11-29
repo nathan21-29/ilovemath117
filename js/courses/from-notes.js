@@ -11,7 +11,13 @@ const NOTE_RECALL_STEMS = [
   topic => `Pick the accurate review note for ${topic}.`,
 ];
 
-export function chaptersFromNotes(outline, { targetPerSection = 9, additionalTopics = new Map() } = {}) {
+// Supplemental computations are keyed by section title. Their local IDs are
+// used in shared links, and their generators receive the same seeded RNG as
+// the original bank. A generator may return a numeric expected value or an
+// answer spec for multi-part questions.
+export function chaptersFromNotes(outline, {
+  targetPerSection = 9, additionalTopics = new Map(), computationFactory, computationQuestions = {},
+} = {}) {
   const expanded = outline.map(([chapter, title, topics]) => [
     chapter,
     title,
@@ -31,23 +37,50 @@ export function chaptersFromNotes(outline, { targetPerSection = 9, additionalTop
     })),
     generators: topics.flatMap(([topic, page, notes, ...checks], index) => {
       const section = `${num}.${index + 1}`;
-      const original = checks.map(([cat, statement, correct, explanation], check) => ({
-        id: `${section}-${cat}-${check + 1}`,
+      const computation = ({ id, title = topic, generate }) => ({
+        id: `${section}-computation-${id}`,
         section,
-        title: topic,
+        title,
         ref: `PDF p. ${page}`,
-        kind: cat === 'computation' ? 'numeric' : 'concept',
-        cat,
-        generate() {
-          const numeric = cat === 'computation';
-          return {
-            prompt: numeric ? statement : `True or false? ${statement}`,
-            answer: numeric ? { type: 'number', expected: correct } : tf(correct),
-            solution: numeric ? explanation : `<b>${correct ? 'True' : 'False'}.</b> ${explanation}`,
-            hint: notes,
-          };
+        kind: 'numeric',
+        cat: 'computation',
+        generate(rng) {
+          const { prompt, expected, solution, hint = notes, answer = { type: 'number', expected } } = generate(rng);
+          return { prompt, answer, solution, hint };
         },
-      }));
+      });
+      let numericCheck = 0;
+      const original = checks.map(([cat, statement, correct, explanation], check) => {
+        if (cat === 'computation' && computationFactory) {
+          const variant = numericCheck++;
+          return computation({
+            id: check + 1,
+            generate: rng => computationFactory(topic, rng, variant),
+          });
+        }
+        return {
+          id: `${section}-${cat}-${check + 1}`,
+          section,
+          title: topic,
+          ref: `PDF p. ${page}`,
+          kind: cat === 'computation' ? 'numeric' : 'concept',
+          cat,
+          generate() {
+            const numeric = cat === 'computation';
+            return {
+              prompt: numeric ? statement : `True or false? ${statement}`,
+              answer: numeric ? { type: 'number', expected: correct } : tf(correct),
+              solution: numeric ? explanation : `<b>${correct ? 'True' : 'False'}.</b> ${explanation}`,
+              hint: notes,
+            };
+          },
+        };
+      });
+
+      const computations = (computationQuestions[topic] || []).map(computation);
+      if (computationFactory && !numericCheck) {
+        computations.unshift(computation({ id: 'practice', generate: rng => computationFactory(topic, rng) }));
+      }
 
       // MATH 115 averages just under nine question types per section. Add
       // source-note recall items so new course units have the same practice
@@ -75,7 +108,7 @@ export function chaptersFromNotes(outline, { targetPerSection = 9, additionalTop
         },
       }));
 
-      return [...original, ...recall];
+      return [...original, ...computations, ...recall];
     }),
   }));
 }
