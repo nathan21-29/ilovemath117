@@ -1,4 +1,5 @@
 import { chaptersFromNotes } from '../from-notes.js';
+import { additionalTopics } from './coverage.js';
 
 const chapters = chaptersFromNotes([
   [1, "Modeling Motion", [
@@ -69,7 +70,7 @@ const chapters = chaptersFromNotes([
     ["Standing waves", 200, "Equal sinusoidal waves traveling in opposite directions can create a standing wave. For a string fixed at both ends, $\\lambda_n=2L/n$.",
       ["computation", "Find the fundamental wavelength in metres for a $3$ m string fixed at both ends.", 6, "The endpoints are nodes separated by half a wavelength, so $\\lambda_1=2(3)=6$ m."]],
   ]],
-]);
+], { additionalTopics });
 
 export default {
   id: 'ece105',
