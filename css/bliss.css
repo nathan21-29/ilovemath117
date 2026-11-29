@@ -58,7 +58,6 @@
 .prompt, .soltext, .answer { min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .answer { padding: 4px; margin-left: -4px; }
 .stylepick select { max-width: 150px; }
-.coursepick[hidden] { display: none; }
 button:disabled { cursor: default; }
 .btn[aria-busy="true"] { opacity: .65; }
 .image-status { font-size: .85rem; color: var(--muted); margin: 14px 0 0; }

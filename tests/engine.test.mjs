@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chapters, Rng, grade, parseEntry, katex } from './runtime.mjs';
 import { questionPool, defaultSections, parseQuestionHash, emptyStats, recordAttempt } from '../js/practice.js';
 import { createStore } from '../js/storage.js';
-const { courses, getCourse } = await import('../js/courses/index.js');
+const { courses, getCourse, resolveCourse } = await import('../js/courses/index.js');
 
 test('all eight reference chapters are complete and generator IDs are unique', () => {
   assert.equal(chapters.length, 8);
@@ -28,8 +28,9 @@ test('the supplied question link reproduces the original vector subtraction', ()
   assert.ok(!grade(question.answer, [-7, 8, 5, -5]).ok);
 });
 
-for (const chapter of chapters) {
-  test(`chapter ${chapter.num}: seeded questions generate, grade, and render their maths`, () => {
+for (const { code, chapter } of courses.flatMap(course =>
+  course.chapters.map(chapter => ({ code: course.code, chapter })))) {
+  test(`${code} chapter ${chapter.num}: questions generate, grade, and render their maths`, () => {
     for (const generator of chapter.generators) {
       for (let sample = 0; sample < 8; sample++) {
         const seed = `${generator.id}:regression-${sample}`;
@@ -55,6 +56,28 @@ for (const chapter of chapters) {
     }
   });
 }
+
+test('course-aware links preserve legacy MATH 115 links and carry new course IDs', () => {
+  assert.deepEqual(courses.map(course => course.id), ['math115', 'math117', 'ece105']);
+  assert.equal(resolveCourse('', '', 'ece105').id, 'ece105');
+  assert.equal(resolveCourse('', '#1.1-subtract/rzqdo5', 'ece105').id, 'math115');
+  for (const course of courses.slice(1)) {
+    const ids = new Set();
+    for (const chapter of course.chapters) {
+      for (const section of chapter.sections) {
+        assert.ok(section.notes && Number.isInteger(section.page));
+        assert.ok(chapter.generators.some(generator => generator.section === section.id));
+      }
+      for (const generator of chapter.generators) {
+        assert.ok(!ids.has(generator.id));
+        ids.add(generator.id);
+        const hash = `#${generator.id}/abc`;
+        const selected = resolveCourse(`?course=${course.id}`, hash, 'math115');
+        assert.equal(parseQuestionHash(hash, selected.chapters)?.generator, generator);
+      }
+    }
+  }
+});
 
 test('exact values, implicit multiplication, Unicode, and malformed input', () => {
   for (const [entry, expected] of [['7/6', 7 / 6], ['2sqrt(3)/3', 2 * Math.sqrt(3) / 3], ['π/4', Math.PI / 4], ['√14', Math.sqrt(14)], ['−3', -3], ['2×3', 6]]) {

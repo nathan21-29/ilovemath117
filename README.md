@@ -56,9 +56,9 @@ Statistics and preferences are stored in this browser. Statistics measure the fi
 | `vendor/` | Local math, graph, image-export libraries, fonts, and licenses |
 | `tests/` | Generator/TeX checks, seed reproduction, parsing, grading, pooling, scoring, and storage |
 
-## Adding MATH 117 and ECE 105
+## Courses
 
-No content has been invented for these courses. When the notes arrive, add each course as its own module and section files under `js/courses/math117/` or `js/courses/ece105/`, then register it in `js/courses/index.js`. The course selector appears automatically when more than one course is registered. Existing MATH 115 source paths are retained to preserve the reference modules.
+Use **Course** in the top bar to switch between MATH 115, MATH 117, and ECE 105. MATH 117 uses Thinula De Silva’s lecture notes and ECE 105 uses *Making Physics Make Sense*. Open the review panel above practice to read the chapter summaries and find the PDF page references. The two course packs include original numerical and true-or-false checks on selected topics.
 
 Each course supplies `id`, `code`, `name`, `title`, a unique `storageKey`, `chapters`, `categories`, and `inputHelp`. The current UI uses the categories `definition`, `theorem`, and `computation`. Course-specific data remains outside the shared engine. New answer widgets (for example units, symbolic expressions, or calculus forms) belong in `answers.js`; course-specific answer checks can already be attached to answer specifications.
 
@@ -74,13 +74,13 @@ Each chapter supplies its number, title, sections (`id`, `title`, optional `opti
 }
 ```
 
-Use only the supplied `rng` inside a generator so links reproduce the same question. Stable IDs and seeds retain the original `#generator-id/seed` link format; future course links include `?course=math117` or `?course=ece105`. Each course's chapter choices, selected sections, category, and statistics use a separate storage namespace. Themes are shared across courses.
+Use only the supplied `rng` inside a generator so links reproduce the same question. Stable IDs and seeds retain the original `#generator-id/seed` link format. New course links include `?course=math117` or `?course=ece105`. Each course's chapter choices, selected sections, category, and statistics use a separate storage namespace. Themes are shared across courses.
 
 Supported answer forms currently include scalars, vectors, multiple numeric entries, matrices, lines, parametric equations, planes, solution sets, bases, complex numbers, multiple choice, and interactive graphs. Scalar entry accepts numerical expressions such as fractions and radicals; it does not grade general symbolic equivalence or physical units yet.
 
 ## Verification and source
 
-Run `npm test` for 17 checks that exercise all 398 generators at eight seeds each, render prompt/solution/hint/option TeX with the bundled KaTeX, self-grade direct answers and multiple-choice answers, test the shared engine, and verify local HTTP serving. Custom geometric checks are retained from the reference; these tests are not a proof of every mathematically acceptable answer.
+Run `npm test` to exercise all courses at eight seeds per generator, render prompt, solution, hint, and option TeX with the bundled KaTeX, self-grade direct and multiple-choice answers, test the shared engine, and verify local HTTP serving.
 
 Browser verification covers live previews, incomplete/wrong/correct answers, retry statistics, first-try success, hints, topic randomization, chapter/category selection, theme persistence, share copying, graph recolouring without answer loss, image clipboard output, and mobile navigation.
 

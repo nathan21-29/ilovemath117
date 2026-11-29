@@ -2,7 +2,7 @@
 
 import { Rng, newSeed } from './util.js';
 import { renderAnswer, parseEntry } from './answers.js';
-import { courses, getCourse } from './courses/index.js';
+import { courses, resolveCourse } from './courses/index.js';
 import { createStore } from './storage.js';
 import { setupThemes } from './themes.js';
 import { setupQuestionImage } from './question-image.js';
@@ -14,7 +14,7 @@ const JXG = window.JXG;
 // ---------- Persistence (best effort) ----------
 
 const appStore = createStore('study-site');
-const course = getCourse(new URLSearchParams(location.search).get('course') || appStore.get('course', 'math115'));
+const course = resolveCourse(location.search, location.hash, appStore.get('course', 'math115'));
 const chapters = course.chapters;
 const store = createStore(course.storageKey);
 
@@ -181,7 +181,32 @@ function selectChapter(ch) {
   }
   closeMenu();
   renderSidebar();
+  renderChapterNotes(ch);
   updatePool();
+}
+
+function renderChapterNotes(chapter) {
+  const panel = $('#chapter-notes');
+  const sections = chapter.sections.filter(section => section.notes);
+  panel.hidden = sections.length === 0;
+  panel.open = false;
+  if (panel.hidden) return;
+
+  $('#notes-title').textContent = `Review ${chapter.title}`;
+  $('#notes-source').textContent = course.source;
+  const list = $('#notes-topics');
+  list.replaceChildren(...sections.map(section => {
+    const topic = document.createElement('div');
+    const heading = document.createElement('h3');
+    const notes = document.createElement('p');
+    const page = document.createElement('small');
+    heading.textContent = section.title;
+    notes.textContent = section.notes;
+    page.textContent = `PDF p. ${section.page}`;
+    topic.append(heading, notes, page);
+    return topic;
+  }));
+  renderMath(list);
 }
 
 function updatePool() {
@@ -253,7 +278,10 @@ function loadQuestion(gen, seed, attempt = 0) {
     return;
   }
   state.q = q;
-  history.replaceState(null, '', `#${gen.id}/${seed}`);
+  const url = new URL(location.href);
+  if (course.id !== 'math115') url.searchParams.set('course', course.id);
+  url.hash = `${gen.id}/${seed}`;
+  history.replaceState(null, '', url);
 
   const sec = state.chapter.sections.find(s => s.id === gen.section);
   $('#q-section').textContent = `Section ${gen.section} · ${sec.title}`;
@@ -454,10 +482,10 @@ function init() {
       // Inside the question card, Enter always means Check (or Next once answered),
       // even when an option or the Check button has focus. Navigation and the
       // secondary buttons keep their normal Enter behaviour.
-      if (e.target.closest('.side, .top, .modes, .focus, #btn-hint, #btn-solution, #btn-copy, #btn-copy-image, .image-status')) return;
+      if (e.target.closest('.side, .top, .course-notes, .modes, .focus, #btn-hint, #btn-solution, #btn-copy, #btn-copy-image, .image-status')) return;
       e.preventDefault();
       if (!e.repeat) check();
-    } else if (/^[1-9]$/.test(e.key) && e.target.tagName !== 'INPUT' && state.q?.answer.type === 'mc' && !state.done) {
+    } else if (/^[1-9]$/.test(e.key) && !e.target.closest('input, select, .course-notes') && state.q?.answer.type === 'mc' && !state.done) {
       $('#answer').selectOption?.(Number(e.key) - 1);
     }
   });

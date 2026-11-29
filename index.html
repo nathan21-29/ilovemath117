@@ -102,7 +102,10 @@
   <header class="top">
     <button id="btn-menu" class="iconbtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="chapter-sidebar">☰</button>
     <div class="brand"><span class="mark">∑</span><span><b id="course-code">MATH 115</b> Drill</span></div>
-    <label class="stylepick coursepick" id="course-picker" hidden>Course <select id="course-select" aria-label="Course"></select></label>
+    <label class="stylepick coursepick" id="course-picker" hidden>
+      <span class="sl">Course</span>
+      <select id="course-select" aria-label="Course"></select>
+    </label>
     <label class="stylepick" for="style-select">
       <span class="sl">Style</span>
       <select id="style-select">
@@ -133,6 +136,11 @@
     <div id="scrim" class="scrim"></div>
 
     <main class="main">
+      <details id="chapter-notes" class="course-notes" hidden>
+        <summary id="notes-title">Review chapter notes</summary>
+        <div id="notes-topics" class="notes-topics"></div>
+        <p id="notes-source" class="notes-source"></p>
+      </details>
       <div class="modes" role="group" aria-label="Test me on">
         <span class="modes-label">Test me on</span>
         <button class="mode" data-cat="all" aria-pressed="false">Everything <span class="count"></span></button>
