@@ -1,0 +1,381 @@
+{
+  "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/",
+  "capturedAt": "2026-11-29T17:34:47.5056477Z",
+  "files": [
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/",
+      "path": "index.html",
+      "sha256": "4b675000524912c87f8368c17b44dd8a55a448e466b782db6c840d3889354133"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/app.js",
+      "path": "js/app.js",
+      "sha256": "1119a4f9ea79de23f0a8c5ca1d07a93d0bc6f36ab3db74c9ee95a6e9350c2301"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/css/style.css",
+      "path": "css/style.css",
+      "sha256": "3e5c68b0e320355e4c0624337d622c4609c1bb9748b861c6d21395dcaf9fd39a"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/util.js",
+      "path": "js/util.js",
+      "sha256": "0ef2262cd3fd8fab1707d7609e5f4a69d141cb4238f2cfac2744ade7c4de7e76"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/answers.js",
+      "path": "js/answers.js",
+      "sha256": "abb9a2d9f7f4400db8a1476ae3af6cd526ab07256db08077eeb01fd3c30d8d18"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/index.js",
+      "path": "js/chapters/index.js",
+      "sha256": "350be49b159c9a83f77d501094bd4d44697724473617d98370711f2628a4329a"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/index.js",
+      "path": "js/chapters/ch1/index.js",
+      "sha256": "aa55aace0f4f6bd613601fa03a63fb1bd9009ee70cfc4526df55a0c38e53eda5"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/index.js",
+      "path": "js/chapters/ch2/index.js",
+      "sha256": "1d599524f502663e7532bc17746a673662f2d16d213d05c4353d8f2ace8e12e1"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/index.js",
+      "path": "js/chapters/ch3/index.js",
+      "sha256": "9803e72eed1a5ed3e6c4daa99c95fbf8ebd0b336aa170fa0c2f66723dea36d2b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/index.js",
+      "path": "js/chapters/ch4/index.js",
+      "sha256": "5280c34f816e86cfe16184b989d63e3e4597c24bbf054991f7864e198850afdd"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/index.js",
+      "path": "js/chapters/ch5/index.js",
+      "sha256": "79fb7463bf5f6b7fe2bd0dfe5a46289f103b0e68a4f2aa1ef380bf22c321dea5"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/index.js",
+      "path": "js/chapters/ch6/index.js",
+      "sha256": "e032effd0879814a5c9db2c4c504d66b92e157288035bc31d2b10d30b689878e"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/index.js",
+      "path": "js/chapters/ch7/index.js",
+      "sha256": "2546490640a3e614ac461770305cd868274bd0bf712bdf3ddd9e49a6ef3321de"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/index.js",
+      "path": "js/chapters/ch8/index.js",
+      "sha256": "dcf66dce071061032fb4d09a67a57ba7b843e7fe149d492ea82857769a70af07"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/recall.js",
+      "path": "js/chapters/recall.js",
+      "sha256": "213a567269473fcd30e7f96de5a7d6d4498de2d2cc7773ed60a30e6cb451ab3e"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.1.js",
+      "path": "js/chapters/ch1/1.1.js",
+      "sha256": "0542ec450d8675128fefdb2243d93135cedac5fd46d25dfef1618178c2de7fb9"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.2.js",
+      "path": "js/chapters/ch1/1.2.js",
+      "sha256": "4344def692a54105eaace8283f6d44bf4dd119674c9bf337302e4556b5cfeb03"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.3.js",
+      "path": "js/chapters/ch1/1.3.js",
+      "sha256": "e664f0ac4d23bcf49d77964474340da4b499319481f081ae51119d003e71fff2"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.4.js",
+      "path": "js/chapters/ch1/1.4.js",
+      "sha256": "4a14f98742203519252b29616e5911dff98d98cfe2dfdd43a9b7fc679d77d34a"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.5.js",
+      "path": "js/chapters/ch1/1.5.js",
+      "sha256": "c8cc26bb5e4679b12053dc176a79ca08999f7b1190690cac142f59aa6b08a80c"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.6.js",
+      "path": "js/chapters/ch1/1.6.js",
+      "sha256": "15980645d3aad5b3535368183cf553807c70fcb77dad53b51c5f1dba7df01e3e"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.7.js",
+      "path": "js/chapters/ch1/1.7.js",
+      "sha256": "892afda5e68bb6b8a9b697a70b9c491e16e6754f9c6c883fce4f311e4fa647c6"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/1.8.js",
+      "path": "js/chapters/ch1/1.8.js",
+      "sha256": "782fda4fc2ed8a4a860bcef64b15012245f1b02da8a9232a7b4c86c5ab63d16c"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/2.1.js",
+      "path": "js/chapters/ch2/2.1.js",
+      "sha256": "4d7e13d25dd732e9e0459543c283099c9dab574ad058ba387f8962cf004c0eb3"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/2.2.js",
+      "path": "js/chapters/ch2/2.2.js",
+      "sha256": "e89cff583bc22cc9b00057b2107ec1c9612ea2d94378f5d8b96a7d7b334bd668"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/2.3.js",
+      "path": "js/chapters/ch2/2.3.js",
+      "sha256": "83203492d9d82f2c2dbf00cb4a705e55691776183b55c5b38953449d0b60913b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/2.4.js",
+      "path": "js/chapters/ch2/2.4.js",
+      "sha256": "7f17c7b62d420ccc12b85111adc261898a6b803db72dc4eab940bfd2c943dbe4"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/2.5.js",
+      "path": "js/chapters/ch2/2.5.js",
+      "sha256": "5509f735cabc2e263c10b201862ef6dfe06f26f528f3c713a703e619c2a01625"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/3.1.js",
+      "path": "js/chapters/ch3/3.1.js",
+      "sha256": "b40daabb81791a8b36b2c6e4436c448c4357d8e47297bd4c1eb73f5e433af44c"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/3.2.js",
+      "path": "js/chapters/ch3/3.2.js",
+      "sha256": "5f0e8973936c3607b7ff3e4283af04c72734c3b2816b08bd991c7c0f57717ee2"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/3.3.js",
+      "path": "js/chapters/ch3/3.3.js",
+      "sha256": "f78187671fee17c90618052b7ac062a495c73317ec65c75abcb09b9966a03cfe"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/3.4.js",
+      "path": "js/chapters/ch3/3.4.js",
+      "sha256": "bec45a42f730b2e8574a36f9e3835888edee16ab73065fe3b779d5e67f326593"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/3.5.js",
+      "path": "js/chapters/ch3/3.5.js",
+      "sha256": "0b2c78eef6ae63f8e2f0ae3f6299841cc750b3833dc55faf09fbec086699e987"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.1.js",
+      "path": "js/chapters/ch4/4.1.js",
+      "sha256": "21552a0623d04a28083289763fb6f100bc2429018ffa1ff84519c828bdb868a1"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.2.js",
+      "path": "js/chapters/ch4/4.2.js",
+      "sha256": "abccc7f2d6a95035a1b59e53efc4b39c9fb8a6cb8d98419f177c5b5d1d01e213"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.3.js",
+      "path": "js/chapters/ch4/4.3.js",
+      "sha256": "2c7cc2ffe75a10e177c3aaec5031f70f2826c4ea7fa479118ab985cf097ff99f"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.4.js",
+      "path": "js/chapters/ch4/4.4.js",
+      "sha256": "037c9e37733afb9e630d4ec0e4d146791583cb3f88ed516b28532c1175d66235"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.5.js",
+      "path": "js/chapters/ch4/4.5.js",
+      "sha256": "c20323136d0d5da1b434b8e8edf2d899c212e1853ff17848162b4623b21cd12d"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.6.js",
+      "path": "js/chapters/ch4/4.6.js",
+      "sha256": "f2c39cf6249b32b24ef6549f0e8d02b10a9cfbe1ef59312ae1a03cebb48b333b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/4.7.js",
+      "path": "js/chapters/ch4/4.7.js",
+      "sha256": "4cc0e266c662a7e67a5173f486c0830951d39bbb9aba80c31fe44fb740bc7142"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/5.1.js",
+      "path": "js/chapters/ch5/5.1.js",
+      "sha256": "49d3e538ead1490926fdd7b0e28c36427c1cf5f6f635c05b42bb023a0c149049"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/5.2.js",
+      "path": "js/chapters/ch5/5.2.js",
+      "sha256": "ac6ac50f5ab5f0538060838bf910601146ad763847510c6d45f444f2e820d567"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/5.3.js",
+      "path": "js/chapters/ch5/5.3.js",
+      "sha256": "bf20cf2a0bcb6df499603b36f393a6ceedfb819f9cd7a6fe729c81f63c2323ed"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/5.4.js",
+      "path": "js/chapters/ch5/5.4.js",
+      "sha256": "1db2b8f24ab1d658bd585d38db7852f8acbb1e6e510b9a93dff627f31921dc70"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/5.5.js",
+      "path": "js/chapters/ch5/5.5.js",
+      "sha256": "41aa6790fdf12187fe22fde309f30d02a2c70430f8258451ddd5a3b9ab8ebaf4"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/6.1.js",
+      "path": "js/chapters/ch6/6.1.js",
+      "sha256": "5b36bb8c51cf39ab9727a02080d1fc7e6d7bcd43fc33fe7dbf4b50b8d7e87f44"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/6.2.js",
+      "path": "js/chapters/ch6/6.2.js",
+      "sha256": "6451f8e33d1decc2b8133f7d02da4f9dfd266c95e104c71cd351616830a870d4"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/6.3.js",
+      "path": "js/chapters/ch6/6.3.js",
+      "sha256": "5463285153cd4d0e12c5c19e50e838d0027161aa5c95ec49c84048c5e6b0e7fc"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/6.4.js",
+      "path": "js/chapters/ch6/6.4.js",
+      "sha256": "c892073da1136a677d0e2a2d271d870f3217dfff4831b9b617bb1adcb04f6381"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/6.5.js",
+      "path": "js/chapters/ch6/6.5.js",
+      "sha256": "aefd909265df0dc59cc867574fb8e235a971e8968db05c4da164478abcbf61b9"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/7.1.js",
+      "path": "js/chapters/ch7/7.1.js",
+      "sha256": "fdaa1e8869f894a637bf7321743bd281b34b1b46c958c6db331c22738cb8bd95"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/7.2.js",
+      "path": "js/chapters/ch7/7.2.js",
+      "sha256": "a456609ff7335a437c15286bd0765cf89e468dacabc8e1dae2da3896d8215062"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/7.3.js",
+      "path": "js/chapters/ch7/7.3.js",
+      "sha256": "f3cac20a388bc0a8db60251213022f78d718f1d065b95c199268aecf5cc0277b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/7.4.js",
+      "path": "js/chapters/ch7/7.4.js",
+      "sha256": "9e10cbf30251cd5001b66086a228282a4aac5cadb25ca93a08c0d7b22c86419c"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/7.5.js",
+      "path": "js/chapters/ch7/7.5.js",
+      "sha256": "cef6513561ff122f6e6207668950877cd93200cfefe91ff7339f5920884d10cd"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/8.1.js",
+      "path": "js/chapters/ch8/8.1.js",
+      "sha256": "7c96f0eae39aa4775837ffc5429ab41d87f3453b51346c47ebcf9393363315ec"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/8.2.js",
+      "path": "js/chapters/ch8/8.2.js",
+      "sha256": "1aff9934b73731e862b7e6c9925584853355c306cb3a95cc7405af8dc4e7fb2e"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/8.3.js",
+      "path": "js/chapters/ch8/8.3.js",
+      "sha256": "2a8a0edfa54a559a592d756bf8835b6848a6a1ee28f11a29025f83fb9fe74adb"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/8.4.js",
+      "path": "js/chapters/ch8/8.4.js",
+      "sha256": "67ad94dcf44120500c406b1fd6a0d072b039f7696d854506542b7d312ace5a01"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/8.5.js",
+      "path": "js/chapters/ch8/8.5.js",
+      "sha256": "a4776f5780138b501ce452489a2057b5f70a888dcc5b8878fcd0c7b1e6cb84f6"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch1/shared.js",
+      "path": "js/chapters/ch1/shared.js",
+      "sha256": "0c30d8853fcd7ebef0b73bb4b2babc6b5215f87668bc14937880d93ba1ea61bb"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch2/shared.js",
+      "path": "js/chapters/ch2/shared.js",
+      "sha256": "5c0f233d434ae7a30d78f7ec29c8756868c6b01c48e462f19298b398dd1c6ce0"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch3/shared.js",
+      "path": "js/chapters/ch3/shared.js",
+      "sha256": "8eeea4d296c001628551175cbdb8b963578cf1678e4ffd50dbeeb975c1e3e135"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch4/shared.js",
+      "path": "js/chapters/ch4/shared.js",
+      "sha256": "47008929d36e20b407915975f1c2584405327c5a0c38c42b309b4fae359f097b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch5/shared.js",
+      "path": "js/chapters/ch5/shared.js",
+      "sha256": "78d03c84fad1564d212322f471281afef856abbcce6120e544711450433dc699"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch6/shared.js",
+      "path": "js/chapters/ch6/shared.js",
+      "sha256": "c6e64af0c1954adc7d9f8e8b19c3ef9fe1dbeba64a807fa9d987c32118f0f43b"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch7/shared.js",
+      "path": "js/chapters/ch7/shared.js",
+      "sha256": "21b9389b25fc3cf9d7014cf2223d578d9e3827c46263ccf3c55c4839749b08a2"
+    },
+    {
+      "source": "https://www.math.uwaterloo.ca/~edupont/math115/practice/js/chapters/ch8/shared.js",
+      "path": "js/chapters/ch8/shared.js",
+      "sha256": "16cd36a239af067bf47b9e715f24ffb82b29d09ae135b959e70960d10f96718e"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.5/seedrandom.min.js",
+      "path": "vendor/seedrandom/seedrandom.min.js",
+      "sha256": "d2eb17a05ada2abf19c8bcb1f0f1ae62bb6da5d59a69dc6414ced08704a88cd1"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",
+      "path": "vendor/katex/katex.min.js",
+      "sha256": "dc84b296ec3e884de093158f760fd9d45b6c7abe58b5381557f4e138f46a58ae"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js",
+      "path": "vendor/mathjs/math.min.js",
+      "sha256": "9c58f9c61b64eb833c8acda5c9daafb4d5e80f21f09ffdec7d9513fad7554737"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.8.0/jsxgraphcore.js",
+      "path": "vendor/jsxgraph/jsxgraphcore.js",
+      "sha256": "f0373c6a69bcd0b9ab7043a517e9b510a162502290c37e821738d43b5bc8317c"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",
+      "path": "vendor/katex/katex.min.css",
+      "sha256": "505d5f829022bb7b4f24dfee0aa1141cd7bba67afe411d1240335f820960b5c3"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js",
+      "path": "vendor/katex/auto-render.min.js",
+      "sha256": "9cb8dacfc086c2966c9ec4ba54f4a2dc43b7cbe2b33cec1a2743d886c7fb47a7"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.8.0/jsxgraph.css",
+      "path": "vendor/jsxgraph/jsxgraph.css",
+      "sha256": "51b3d84479f0f9564c1552c2e5f9b38924e058d301f55c7cab24c57ebdd3c0bc"
+    }
+  ]
+}

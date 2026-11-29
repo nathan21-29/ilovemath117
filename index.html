@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATH 115 Drill</title>
+  <meta name="description" content="Randomized MATH 115 practice with exact-answer checking, hints, worked solutions and saved progress.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply the saved style before first paint. bliss is the local default.
+    try {
+      let style = JSON.parse(localStorage.getItem('study-site:style'));
+      if (style === 'oled') style = 'bliss';
+      document.documentElement.dataset.style = ['notes','studio','blueprint','chalk','swiss','bliss'].includes(style) ? style : 'bliss';
+    } catch (e) { document.documentElement.dataset.style = 'bliss'; }
+  </script>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="vendor/jsxgraph/jsxgraph.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bliss.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/auto-render.min.js"></script>
+  <script defer src="vendor/mathjs/math.min.js"></script>
+  <script defer src="vendor/seedrandom/seedrandom.min.js"></script>
+  <script defer src="vendor/jsxgraph/jsxgraphcore.js"></script>
+  <script defer src="vendor/html-to-image/html-to-image.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <!-- Loading screen: its styles and script live here, not in css/ or js/, so it works
+       with whatever copies of those files a browser has cached. -->
+  <style>
+    .loader {
+      position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 16px; text-align: center; color: var(--ink, #14181f);
+      background: var(--bg, #f4f6f9); background-image: var(--bg-image, none); background-size: var(--bg-size, auto);
+      transition: opacity .35s ease, visibility .35s;
+    }
+    .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    /* Contents fade in after a moment, so a fast (cached) load never flashes them. */
+    .loader > * { margin: 0; animation: loader-in .3s ease .25s both; }
+    .loader-msg { font-family: var(--font-display, Georgia, serif); font-weight: var(--display-weight, 600); font-size: 1.15rem; }
+    .loader-slow { animation: loader-in .5s ease 3s both; }
+    .loader .loader-stuck, .loader .loader-failed, .loader .loader-refresh { display: none; max-width: 32em; }
+    .loader.stuck .loader-stuck, .loader.failed .loader-failed { display: block; }
+    .loader.stuck .loader-refresh, .loader.failed .loader-refresh { display: inline-block; margin-top: 10px; }
+    .loader.failed .loader-msg, .loader.failed .loader-stuck, .loader.failed .loader-slow, .loader.stuck .loader-slow { display: none; }
+    /* Five tiles like the brand mark, hopping in a wave. */
+    .hop { display: flex; gap: 10px; align-items: flex-end; height: 76px; margin-bottom: 10px; }
+    .hop span {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-md, 10px);
+      background: var(--accent, #1c5aa6); color: var(--on-accent, #fff); font-family: var(--font-read, Georgia, serif); font-size: 1.35rem;
+      transform-origin: 50% 100%; animation: hop 1.5s ease-in-out infinite;
+    }
+    .hop span:nth-child(even) { background: var(--accent-2, #0b7a73); }
+    .hop span:nth-child(2) { animation-delay: .12s; }
+    .hop span:nth-child(3) { animation-delay: .24s; }
+    .hop span:nth-child(4) { animation-delay: .36s; }
+    .hop span:nth-child(5) { animation-delay: .48s; }
+    .loader.failed .hop span, .loader.stuck .hop span { animation: none; opacity: .45; }
+    @keyframes hop {
+      0%, 62%, 100% { transform: none; }
+      10% { transform: scale(1.12, .84); }                                 /* crouch */
+      30% { transform: translateY(-26px) scale(.94, 1.08) rotate(-7deg); } /* in the air */
+      48% { transform: translateY(0) scale(1.1, .88); }                    /* land */
+    }
+    @keyframes loader-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @keyframes loader-pulse { 50% { opacity: .4; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hop span { animation: loader-pulse 1.6s ease-in-out infinite; }
+      .loader { transition: none; }
+    }
+  </style>
+  <script>
+    (() => {
+      const loader = () => document.getElementById('loader');
+      // A failed script download or startup error becomes a message with a Refresh button.
+      addEventListener('error', e => {
+        if (e.target === window || e.target.tagName === 'SCRIPT') loader()?.classList.add('failed');
+      }, true);
+      const slow = setTimeout(() => loader()?.classList.add('stuck'), 30000);
+      // js/app.js shows the first question before DOMContentLoaded fires; fade out once it has.
+      addEventListener('DOMContentLoaded', () => {
+        const l = loader();
+        if (!l || !document.getElementById('q-title').textContent) return;
+        clearTimeout(slow);
+        l.classList.add('done');
+        setTimeout(() => l.remove(), 400);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <div id="loader" class="loader" role="status">
+    <div class="hop" aria-hidden="true"><span>∑</span><span>π</span><span>√</span><span>λ</span><span>∞</span></div>
+    <p class="loader-msg">Loading practice questions…</p>
+    <p class="loader-slow muted small">Hang tight: the first visit can take a few seconds.</p>
+    <p class="loader-stuck">This is taking longer than usual. Check your connection and try refreshing the page.</p>
+    <p class="loader-failed">Something went wrong while loading. Refreshing the page usually fixes it.</p>
+    <button class="btn loader-refresh" onclick="location.reload()">Refresh</button>
+  </div>
+  <header class="top">
+    <button id="btn-menu" class="iconbtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="chapter-sidebar">☰</button>
+    <div class="brand"><span class="mark">∑</span><span><b id="course-code">MATH 115</b> Drill</span></div>
+    <label class="stylepick coursepick" id="course-picker" hidden>Course <select id="course-select" aria-label="Course"></select></label>
+    <label class="stylepick" for="style-select">
+      <span class="sl">Style</span>
+      <select id="style-select">
+        <option value="notes">Course Notes</option>
+        <option value="studio">Studio</option>
+        <option value="blueprint">Blueprint</option>
+        <option value="chalk">Chalkboard</option>
+        <option value="swiss">Swiss</option>
+        <option value="bliss">bliss</option>
+      </select>
+    </label>
+    <div class="stats" aria-label="Session statistics">
+      <div><span class="sv" id="stat-correct">0/0</span><span class="sl">first-try correct</span></div>
+      <div><span class="sv" id="stat-streak">0</span><span class="sl">streak</span></div>
+      <div><span class="sv" id="stat-best">0</span><span class="sl">best</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side" id="chapter-sidebar" aria-label="Chapters and sections">
+      <h2 class="sidehead">Chapters</h2>
+      <nav id="chapters" class="chapters"></nav>
+      <h2 class="sidehead">Sections in rotation</h2>
+      <ul id="sections" class="sections"></ul>
+      <p id="pool-count" class="muted small"></p>
+      <button id="btn-reset" class="linkbtn small">Reset my stats</button>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+
+    <main class="main">
+      <div class="modes" role="group" aria-label="Test me on">
+        <span class="modes-label">Test me on</span>
+        <button class="mode" data-cat="all" aria-pressed="false">Everything <span class="count"></span></button>
+        <button class="mode" data-cat="definition" aria-pressed="false">Definitions <span class="count"></span></button>
+        <button class="mode" data-cat="theorem" aria-pressed="false">Theorems <span class="count"></span></button>
+        <button class="mode" data-cat="computation" aria-pressed="false">Computation <span class="count"></span></button>
+      </div>
+
+      <div id="focus" class="focus" hidden>
+        Drilling one topic: <b id="focus-name"></b>
+        <button id="focus-clear" class="linkbtn">Back to mixed practice ×</button>
+      </div>
+
+      <article id="card" class="card" aria-live="polite">
+        <div id="question-material" class="question-material">
+        <div class="meta">
+          <span id="q-kind" class="badge"></span>
+          <span id="q-section" class="crumb"></span>
+        </div>
+        <h1 id="q-title" class="qtitle"></h1>
+        <div id="prompt" class="prompt"></div>
+        </div>
+
+        <div id="answer" class="answer"></div>
+        <div id="preview" class="preview" aria-live="off"></div>
+
+        <div id="feedback" class="feedback" role="status"></div>
+        <div id="hint" class="hint" hidden></div>
+
+        <div class="actions">
+          <button id="btn-check" class="btn primary">Check <kbd>Enter</kbd></button>
+          <button id="btn-hint" class="btn ghost" hidden>Hint</button>
+          <button id="btn-solution" class="btn ghost">Show solution</button>
+          <button id="btn-copy-image" class="btn ghost" title="Copy the question and diagrams as a PNG for your notes">Copy question image</button>
+          <span class="spacer"></span>
+          <button id="btn-next" class="btn">Next question →</button>
+        </div>
+
+        <section id="solution" class="solution" hidden></section>
+        <p id="image-status" class="image-status" role="status" hidden></p>
+
+        <footer class="cardfoot">
+          <span id="q-ref" class="ref"></span>
+          <span class="qid">ID <code id="q-id"></code> <button id="btn-copy" class="linkbtn small">Copy link</button></span>
+        </footer>
+      </article>
+
+      <p id="input-help" class="help">
+        Type exact values: <code>7/6</code>, <code>-3</code>, <code>sqrt(14)</code>, <code>2sqrt(3)/3</code>, <code>pi/4</code>.
+        Decimals are accepted if accurate to about 6 significant figures.
+      </p>
+    </main>
+  </div>
+</body>
+</html>
