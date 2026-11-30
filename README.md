@@ -4,7 +4,7 @@ A local clone of [MATH 115 Drill](https://www.math.uwaterloo.ca/~edupont/math115
 
 `C:\Users\Nathan\my_repos\studySite`
 
-All 8 chapters, 45 sections, and 398 randomized question generators are included. The app retains chapter/section selection, topic drills, category filters, live math previews, exact-answer checking, hints where supplied, worked solutions, graphs, first-try statistics, streaks, and reproducible question links.
+All 8 chapters, 45 sections, and 398 randomized question generators are included. The app retains chapter/section selection, topic drills, category filters, live math previews, exact-answer checking, hints where supplied, worked solutions, graphs, and reproducible question links. The sidebar shows progress for each question type.
 
 The five reference styles are Course Notes, Studio, Blueprint, Chalkboard, and Swiss. **bliss** is the sixth style and local default: pure black surfaces, Vercel-inspired borders, and the `#f0d3c9` accent. Your selection persists across visits. The original styles follow the system's light/dark preference where supported.
 
@@ -35,7 +35,7 @@ The original shared question works locally:
 
 [Subtract vectors, seed rzqdo5](http://localhost:5173/#1.1-subtract/rzqdo5)
 
-Statistics and preferences are stored in this browser. Statistics measure the first attempt: retrying a missed question does not turn it into a first-try success. Showing a solution before answering counts as a miss, and hints do not. Resetting statistics also starts a fresh attempt on the current question. Questions skipped without an attempt are not counted. Links reproduce questions; they do not contain or share progress.
+Question progress and preferences are stored in this browser. A dot marks a question type with an incorrect submission, and a check marks one you have answered correctly. A correct retry upgrades the dot to a check. Only graded submissions affect these marks. **Reset question progress** clears the marks for the current course and restarts the current question.
 
 ## Architecture
 
@@ -74,7 +74,7 @@ Each chapter supplies its number, title, sections (`id`, `title`, optional `opti
 }
 ```
 
-Use only the supplied `rng` inside a generator so links reproduce the same question. Stable IDs and seeds retain the original `#generator-id/seed` link format. New course links include `?course=math117` or `?course=ece105`. Each course's chapter choices, selected sections, category, and statistics use a separate storage namespace. Themes are shared across courses.
+Use only the supplied `rng` inside a generator so links reproduce the same question. Stable IDs and seeds retain the original `#generator-id/seed` link format. New course links include `?course=math117` or `?course=ece105`. Each course's chapter choices, selected sections, category, and question progress use a separate storage namespace. Themes are shared across courses.
 
 Supported answer forms currently include scalars, vectors, multiple numeric entries, matrices, lines, parametric equations, planes, solution sets, bases, complex numbers, multiple choice, and interactive graphs. Scalar entry accepts numerical expressions such as fractions and radicals; it does not grade general symbolic equivalence or physical units yet.
 
@@ -82,7 +82,7 @@ Supported answer forms currently include scalars, vectors, multiple numeric entr
 
 Run `npm test` to exercise all courses at eight seeds per generator, render prompt, solution, hint, and option TeX with the bundled KaTeX, self-grade direct and multiple-choice answers, test the shared engine, and verify local HTTP serving.
 
-Browser verification covers live previews, incomplete/wrong/correct answers, retry statistics, first-try success, hints, topic randomization, chapter/category selection, theme persistence, share copying, graph recolouring without answer loss, image clipboard output, and mobile navigation.
+Browser verification covers live previews, incomplete/wrong/correct answers, question progress, hints, topic randomization, chapter/category selection, theme persistence, share copying, graph recolouring without answer loss, image clipboard output, and mobile navigation.
 
 See `THIRD_PARTY.md` and `vendor/licenses/` for attribution and dependency notices. `reference-manifest.json` records the initial source capture. `scripts/import-reference.ps1` and `scripts/vendor-fonts.ps1` document the initial import; they are not needed to run or build the app. The importer's `-Force` option intentionally overwrites the original paths and should not be used on this customized working copy.
 

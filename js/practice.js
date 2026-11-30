@@ -17,19 +17,10 @@ export function parseQuestionHash(hash, chapters) {
   return null;
 }
 
-export function emptyStats() {
-  return { attempted: 0, correct: 0, streak: 0, best: 0, bySection: {} };
-}
-
-export function recordAttempt(stats, section, correct) {
-  stats.attempted++;
-  stats.bySection[section] ??= { a: 0, c: 0 };
-  stats.bySection[section].a++;
-  if (correct) {
-    stats.correct++;
-    stats.streak++;
-    stats.best = Math.max(stats.best, stats.streak);
-    stats.bySection[section].c++;
-  } else stats.streak = 0;
-  return stats;
+export function recordQuestionAttempt(stats, questionId, correct) {
+  const byQuestion = stats.byQuestion ??= {};
+  const status = correct ? 'correct' : 'attempted';
+  if (byQuestion[questionId] === 'correct' || byQuestion[questionId] === status) return false;
+  byQuestion[questionId] = status;
+  return true;
 }

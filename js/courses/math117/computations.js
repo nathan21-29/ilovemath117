@@ -2,8 +2,32 @@ const pick = (r, xs) => r.pick(xs);
 const int = (r, a = 2, b = 9) => r.int(a, b);
 const nonzero = (r, a = -8, b = 8) => r.nz(a, b);
 const q = (prompt, expected, solution) => ({ prompt, expected, solution });
-const shift = (variable, centre) => centre === 0 ? variable : variable + (centre < 0 ? '+' : '-') + Math.abs(centre);
-const offset = n => n === 0 ? '' : n > 0 ? '+' + n : String(n);
+export const shift = (variable, centre) => centre === 0 ? variable : variable + (centre < 0 ? '+' : '-') + Math.abs(centre);
+export const offset = n => n === 0 ? '' : n > 0 ? '+' + n : String(n);
+
+export function expandedConic(r, yCoefficient = 1) {
+  const h = r.int(-5, 5), k = r.int(-5, 5), radius = int(r, 2, 8);
+  const coefficient = yCoefficient === 1 ? '' : yCoefficient;
+  const linearX = h ? offset(-2 * h) + 'x' : '';
+  const linearY = k ? offset(-2 * yCoefficient * k) + 'y' : '';
+  const rhs = radius ** 2 - h ** 2 - yCoefficient * k ** 2;
+  return {
+    equation: `x^2${linearX}+${coefficient}y^2${linearY}=${rhs}`,
+    standard: `(${shift('x', h)})^2+${coefficient}(${shift('y', k)})^2=${radius ** 2}`,
+    radius,
+  };
+}
+
+export const parityTerms = r => ({ a: int(r, 1, 5), b: r.int(-5, 5) });
+export const absoluteInequality = r => ({ a: int(r, 2, 6), b: nonzero(r), bound: int(r, 2, 12) });
+export const quadraticFactor = r => int(r, 1, 7) ** 2;
+export const rotatedHyperbolaIntercept = r => int(r, 2, 8);
+export const trigSubScale = r => int(r, 2, 10);
+export const logBaseShift = r => int(r, 2, 8);
+export const exponentialRate = r => nonzero(r);
+export const tailExponents = [.5, 1, 1.5, 2, 2.5];
+export const endpointExponents = [.125, .25, .375, .5, .625, .75, .875];
+export const powerIntegral = (p, tail) => `\\int_${tail ? '{1}^{\\infty}' : '0^1'} x^{-${p}}\\,dx`;
 
 const families = {
   parabola(r) {
@@ -27,11 +51,9 @@ const families = {
       "The right side is $r^2=" + (rad*rad) + "$, so $r=" + rad + "$.");
   },
   completeCircle(r) {
-    const h = r.int(-5, 5), k = r.int(-5, 5), rad = int(r, 2, 8), rhs = rad*rad-h*h-k*k;
-    const linearX = h ? offset(-2 * h) + 'x' : '';
-    const linearY = k ? offset(-2 * k) + 'y' : '';
-    return q("Complete the square in $x^2" + linearX + "+y^2" + linearY + "=" + rhs + "$. Find the radius.", rad,
-      "Completing squares gives $(" + shift('x', h) + ")^2+(" + shift('y', k) + ")^2=" + (rad*rad) + "$, so $r=" + rad + "$.");
+    const { equation, standard, radius } = expandedConic(r);
+    return q(`Complete the square in $${equation}$. Find the radius.`, radius,
+      `Completing squares gives $${standard}$, so $r=${radius}$.`);
   },
   rotatedHyperbola(r) {
     const x = nonzero(r, -5, 5), y = nonzero(r, -6, 6);
@@ -59,7 +81,8 @@ const families = {
       "Solving $" + a + "x" + (b>=0?"+":"") + b + "=" + y + "$ gives $x=" + x + "$.");
   },
   evenValue(r) {
-    const a=int(r,1,5), b=r.int(-5,5), x=r.int(-4,4), ans=a*x*x+b;
+    const { a, b } = parityTerms(r);
+    const x=r.int(-4,4), ans=a*x*x+b;
     return q("For $f(x)=x^3+" + a + "x^2" + (b>=0?"+":"") + b + "$, find its even component at $" + x + "$.", ans,
       "The even component is $" + a + "x^2" + (b>=0?"+":"") + b + "$, which equals $" + ans + "$.");
   },
@@ -69,7 +92,7 @@ const families = {
       "The solutions are $" + (a-d) + "$ and $" + (a+d) + "$; their sum is $" + (2*a) + "$.");
   },
   absInequality(r) {
-    const a = int(r, 2, 6), b = nonzero(r), bound = int(r, 2, 12);
+    const { a, b, bound } = absoluteInequality(r);
     return q("Find the upper endpoint of the solution interval for $|" + a + "x" + offset(b) + "|<" + bound + "$.", (bound - b) / a,
       "Solve $-" + bound + "<" + a + "x" + offset(b) + "<" + bound + "$. The upper endpoint comes from $" + a + "x" + offset(b) + "=" + bound + "$.");
   },
@@ -90,8 +113,8 @@ const families = {
       "Multiply by $x+" + a + "$ and set $x=-" + a + "$. The remaining denominator is $" + gap + "$.");
   },
   partialQuadratic(r) {
-    const a=int(r,1,5), b=int(r,1,7), ans=1/(a*a+b*b);
-    return q("In the decomposition of $1/((x-" + a + ")(x^2+" + b*b + "))$, find the coefficient of $1/(x-" + a + ")$.", ans,
+    const a=int(r,1,5), c=quadraticFactor(r), ans=1/(a*a+c);
+    return q("In the decomposition of $1/((x-" + a + ")(x^2+" + c + "))$, find the coefficient of $1/(x-" + a + ")$.", ans,
       "Set $x=" + a + "$ after multiplying by $(x-" + a + ")$: the coefficient is $" + ans + "$.");
   },
   trigValue(r) {
@@ -165,12 +188,12 @@ const families = {
       "$(f^{-1})'(f(" + x + "))=1/f'(" + x + ")=1/" + m + "$.");
   },
   logDerivative(r) {
-    const a=int(r,2,8), ans=Math.log(a);
+    const a=logBaseShift(r), ans=Math.log(a);
     return q("For $y=(x+" + a + ")^x$, find $y'(0)$.", ans,
       "Logarithmic differentiation gives $y'(0)=\\ln(" + a + ")\\approx" + ans + "$.");
   },
   lhopital(r) {
-    const a=nonzero(r);
+    const a=exponentialRate(r);
     return q("Evaluate $\\lim_{x\\to0}(e^{" + a + "x}-1)/x$.", a,
       "This is $0/0$; L'Hôpital's rule gives $" + a + "e^0=" + a + "$.");
   },
@@ -243,7 +266,7 @@ const families = {
       "$f_{avg}=\\frac1{" + b + "}\\int_0^{" + b + "}x^2dx=" + ans + "$.");
   },
   trigSub(r) {
-    const a = int(r, 2, 10);
+    const a = trigSubScale(r);
     const [radical, fraction] = pick(r, [['', 6], ['\\sqrt{2}', 4], ['\\sqrt{3}', 3]]);
     const x = '\\frac{' + a + radical + '}{2}';
     const sine = '\\frac{' + (radical || '1') + '}{2}';
@@ -267,17 +290,17 @@ const families = {
   },
   improper1(r) {
     const p=int(r,2,6), ans=1/(p-1);
-    return q("Evaluate $\\int_1^\\infty x^{-" + p + "}\\,dx$.", ans,
+    return q(`Evaluate $${powerIntegral(p, true)}$.`, ans,
       "Since $" + p + ">1$, it converges to $1/(" + p + "-1)=" + ans + "$.");
   },
   improper2(r) {
-    const p=pick(r,[.125,.25,.375,.5,.625,.75,.875]), ans=1/(1-p);
-    return q("Evaluate $\\int_0^1x^{-" + p + "}\\,dx$.", ans,
+    const p=pick(r,endpointExponents), ans=1/(1-p);
+    return q(`Evaluate $${powerIntegral(p, false)}$.`, ans,
       "Since $" + p + "<1$, it converges to $1/(1-" + p + ")=" + ans + "$.");
   },
   pIntegral(r) {
-    const p=pick(r,[.5,1,1.5,2,2.5]), ans=p>1?1:0;
-    return q("Enter 1 if $\\int_1^\\infty x^{-" + p + "}dx$ converges, or 0 if it diverges.", ans,
+    const p=pick(r,tailExponents), ans=p>1?1:0;
+    return q(`Enter 1 if $${powerIntegral(p, true)}$ converges, or 0 if it diverges.`, ans,
       "This p-integral converges exactly when $p>1$; here $p=" + p + "$.");
   },
 };

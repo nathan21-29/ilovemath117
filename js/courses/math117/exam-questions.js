@@ -1,3 +1,5 @@
+import { math117Computation, rotatedHyperbolaIntercept } from './computations.js';
+
 const n = (r, a = 2, b = 9) => r.int(a, b);
 const nz = (r, a = -8, b = 8) => { let x; do x = r.int(a, b); while (!x); return x; };
 const pick = (r, xs) => r.pick(xs);
@@ -26,13 +28,9 @@ export const examQuestions = {
     return {prompt:`A circle has radius $${rad}$. Find its circumference.`,
       expected:answer, solution:`$C=2\\pi r=2\\pi(${rad})\\approx${answer}$.`};
   })],
-  "Completing squares for conics": [item("complete-square-radius", r => {
-    const h=r.int(-5,5), k=r.int(-5,5), rad=n(r,2,8), rhs=rad*rad-h*h-k*k;
-    return {prompt:`Complete the square in $x^2${-2*h>=0?"+":""}${-2*h}x+y^2${-2*k>=0?"+":""}${-2*k}y=${rhs}$. Find the radius.`,
-      expected:rad, solution:`Completing squares gives $(x-${h})^2+(y-${k})^2=${rad*rad}$, so $r=${rad}$.`};
-  })],
+  "Completing squares for conics": [item("complete-square-radius", r => math117Computation("Completing squares for conics", r))],
   "Rotated hyperbolas": [item("rotated-hyperbola-intercept", r => {
-    const root=n(r,2,8), k=root*root;
+    const root=rotatedHyperbolaIntercept(r), k=root*root;
     return {prompt:`For $x^2-y^2=${k}$, find the positive $x$-intercept.`,
       expected:root, solution:`Set $y=0$: $x^2=${k}$, so the positive intercept is $x=${root}$.`};
   })],

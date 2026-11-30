@@ -1,6 +1,12 @@
 // Supplemental topics mapped from the MATH 117 lecture-note table of contents.
 // Each topic has a source-note summary plus one worked check; the shared course
 // builder adds note-recall questions so every unit has a substantial drill pool.
+import {
+  absoluteInequalityCheck, arcsineCheck, circleCheck, endpointIntegralCheck,
+  intermediateValueCheck, lhopitalCheck, logarithmicCheck, quadraticFactorCheck,
+  rotatedHyperbolaCheck, tailConvergenceCheck, tailDivergenceCheck, unitStepCheck,
+} from './equation-checks.js';
+
 export const additionalTopics = new Map([
   [1, [
     ["Circles", 7, "A circle with centre $(h,k)$ and radius $r$ satisfies $(x-h)^2+(y-k)^2=r^2$. It is the special ellipse whose two semi-axes are equal.",
@@ -8,9 +14,9 @@ export const additionalTopics = new Map([
       ["theorem", "Every circle is an ellipse with equal horizontal and vertical semi-axis lengths.", true, "Set both ellipse semi-axis lengths to the same radius to obtain the circle equation."]],
     ["Completing squares for conics", 9, "Collect the $x$-terms and $y$-terms, factor their leading coefficients, and complete each square before reading a conic's centre and scale lengths.",
       ["computation", "Complete the square in $x^2+6x+y^2-4y=12$. What is the resulting circle's radius?", 5, "Adding $9$ and $4$ to both sides gives $(x+3)^2+(y-2)^2=25$, so the radius is $5$."],
-      ["theorem", "The equation $x^2+4y^2=1$ describes a circle.", false, "The squared-coordinate coefficients differ, so the semi-axes differ; this is an ellipse."]],
+      ["theorem", circleCheck]],
     ["Rotated hyperbolas", 11, "The curve $x^2-y^2=K$ has diagonal asymptotes $y=\\pm x$. A $45^\\circ$ rotation turns these asymptotes parallel to the coordinate axes.",
-      ["theorem", "The asymptotes of $x^2-y^2=K$ are $y=x$ and $y=-x$.", true, "For large coordinates the constant $K$ is negligible, leaving $x^2-y^2=0$."],
+      ["theorem", rotatedHyperbolaCheck],
       ["computation", "Give the positive asymptote slope of $x^2/16-y^2/9=1$.", 0.75, "The asymptote slopes are $\\pm b/a=\\pm3/4$." ]],
   ]],
   [2, [
@@ -29,25 +35,25 @@ export const additionalTopics = new Map([
   ]],
   [3, [
     ["Absolute-value inequalities", 18, "To solve an inequality involving absolute values, split the real line at the points where each inside expression changes sign, then solve on each interval.",
-      ["theorem", "$|x|<3$ is equivalent to $-3<x<3$.", true, "Absolute value is distance from zero, so the distance must be less than $3$."],
+      ["theorem", absoluteInequalityCheck],
       ["computation", "Solve $|x-2|=5$ and give the sum of the two solutions.", 4, "$x-2=5$ or $x-2=-5$, giving $x=7,-3$; their sum is $4$." ]],
     ["Building piecewise functions with the unit step", 21, "The Heaviside function satisfies $H(t)=0$ for $t<0$ and $H(t)=1$ for $t\\ge0$. A term $[g(t)-f(t)]H(t-a)$ switches a piece from $f$ to $g$ at $a$.",
       ["computation", "For $f(t)=2+(t-1)H(t-1)$, find $f(3)$.", 4, "Since $3-1\\ge0$, $H(2)=1$, so $f(3)=2+2=4$."],
-      ["theorem", "With this course's definition, $H(0)=1$.", true, "The threshold belongs to the right-hand piece: $H(t)=1$ when $t\\ge0$." ]],
+      ["theorem", unitStepCheck]],
   ]],
   [4, [
     ["Polynomial division and remainders", 23, "If a rational function is improper, divide the polynomials first. The remainder theorem says the remainder on division by $x-a$ is the numerator evaluated at $a$.",
       ["computation", "What is the remainder when $x^2+1$ is divided by $x-2$?", 5, "Evaluate the numerator at $x=2$: $2^2+1=5$."],
       ["theorem", "Partial fractions can be applied directly to an improper rational function without polynomial division.", false, "First rewrite it as a polynomial plus a proper rational function." ]],
     ["Partial fractions with irreducible quadratics", 25, "A denominator factor $(x^2+1)^m$ requires a linear numerator $Ax+B$ over each power from $1$ through $m$.",
-      ["theorem", "A term $C/(x^2+1)$ is the most general partial-fraction term over the irreducible quadratic $x^2+1$.", false, "The numerator must be linear, $Ax+B$, for an irreducible quadratic factor." ]],
+      ["theorem", quadraticFactorCheck]],
   ]],
   [5, [
     ["Basic trigonometric values and equations", 27, "Angles are in radians. Use the unit circle and periodicity to evaluate standard trigonometric values and solve equations over a stated interval.",
       ["computation", "Evaluate $\\sin(\\pi/6)$.", 0.5, "The unit-circle value is $1/2$."],
       ["computation", "How many solutions does $\\sin x=0$ have on $[0,2\\pi]$?", 3, "The solutions are $0,\\pi,2\\pi$." ]],
     ["Inverse-trigonometric ranges", 33, "Inverse trigonometric functions return angles in fixed restricted ranges. For example, $\\arcsin x\\in[-\\pi/2,\\pi/2]$ and $\\arccos x\\in[0,\\pi]$.",
-      ["theorem", "$\\arcsin(\\sin(5\\pi/6))=5\\pi/6$.", false, "$5\\pi/6$ is outside the range of arcsine; the value is $\\pi/6$."],
+      ["theorem", arcsineCheck],
       ["computation", "Evaluate $\\arccos(-1)$ in radians.", 3.141592653589793, "The principal range of arccos is $[0,\\pi]$, so the value is $\\pi$." ]],
     ["Inverse tangent and secant", 34, "The principal range of $\\arctan$ is $(-\\pi/2,\\pi/2)$. The inverse secant also uses a restricted range so it returns one angle for each allowed input.",
       ["computation", "Evaluate $\\arctan(1)$ in radians.", 0.7853981633974483, "The angle in $(-\\pi/2,\\pi/2)$ with tangent $1$ is $\\pi/4$."],
@@ -69,7 +75,7 @@ export const additionalTopics = new Map([
   ]],
   [7, [
     ["Intermediate Value Theorem", 52, "If $f$ is continuous on $[a,b]$, every value between $f(a)$ and $f(b)$ is attained somewhere in the interval.",
-      ["theorem", "If $f$ is continuous on $[1,4]$, $f(1)=-2$, and $f(4)=5$, then $f(c)=0$ for some $c\\in(1,4)$.", true, "Zero lies strictly between the endpoint values, so the Intermediate Value Theorem applies." ]],
+      ["theorem", intermediateValueCheck]],
     ["Extreme Value Theorem", 54, "A function continuous on a closed bounded interval attains both an absolute maximum and an absolute minimum on that interval.",
       ["theorem", "A continuous function on the open interval $(0,1)$ must attain an absolute maximum and minimum.", false, "The Extreme Value Theorem requires a closed bounded interval; values can approach an endpoint value without attaining it." ]],
   ]],
@@ -81,10 +87,10 @@ export const additionalTopics = new Map([
       ["computation", "If $f(2)=7$ and $f'(2)=4$, find $(f^{-1})'(7)$.", 0.25, "Use $(f^{-1})'(f(2))=1/f'(2)=1/4$." ]],
     ["Logarithmic differentiation", 64, "Logarithmic differentiation is useful when a function has variable bases and exponents or a product of many factors; take logarithms, differentiate, then solve for $y'$.",
       ["computation", "For $y=x^x$ with $x>0$, find $y'(1)$.", 1, "$\\ln y=x\\ln x$ gives $y'/y=\\ln x+1$, so $y'(1)=1$."],
-      ["theorem", "Logarithmic differentiation can be applied to $y=x^x$ by taking $\\ln y=x\\ln x$.", true, "The assumption $x>0$ makes the logarithm valid." ]],
+      ["theorem", logarithmicCheck]],
     ["L'Hôpital's rule", 67, "For an indeterminate $0/0$ or $\\infty/\\infty$ limit, L'Hôpital's rule may replace the limit of a quotient by the limit of the quotient of derivatives when its hypotheses hold.",
       ["computation", "Evaluate $\\lim_{x\\to0}\\sin(x)/x$.", 1, "This is a $0/0$ form; differentiating numerator and denominator gives $\\cos(x)/1$, whose limit is $1$."],
-      ["theorem", "L'Hôpital's rule can be applied directly to a quotient whose limit is $2/3$.", false, "The original quotient must first have an eligible indeterminate form such as $0/0$ or $\\infty/\\infty$."]],
+      ["theorem", lhopitalCheck]],
     ["Tangent-line approximation", 72, "Near $x=a$, the linearization is $L(x)=f(a)+f'(a)(x-a)$. It estimates nearby function values using the tangent line.",
       ["computation", "Use the linearization of $f(x)=\\sqrt{x}$ at $a=4$ to estimate $\\sqrt{4.1}$.", 2.025, "$f(4)=2$ and $f'(4)=1/4$, so $L(4.1)=2+(1/4)(0.1)=2.025$."]],
   ]],
@@ -133,9 +139,9 @@ export const additionalTopics = new Map([
     ["Type 1 improper integrals", 127, "Replace an infinite limit with a finite cutoff and take a limit. For an integral over the whole real line, split it at a finite point and test both sides.",
       ["computation", "Does $\\int_1^\\infty x^{-2}\\,dx$ converge, and what is its value?", 1, "The value is $\\lim_{b\\to\\infty}(1-1/b)=1$." ]],
     ["Type 2 improper integrals", 127, "If the integrand is unbounded at an endpoint or interior point, split the integral there and use one-sided limits; every required limit must exist for convergence.",
-      ["theorem", "$\\int_0^1 x^{-1/2}\\,dx$ converges.", true, "Its antiderivative is $2\\sqrt{x}$ and the endpoint limit is finite." ]],
+      ["theorem", endpointIntegralCheck]],
     ["p-integrals", 127, "The integral $\\int_1^\\infty x^{-p}dx$ converges exactly when $p>1$. Near zero, $\\int_0^1 x^{-p}dx$ converges exactly when $p<1$.",
-      ["theorem", "$\\int_1^\\infty x^{-3/2}dx$ converges.", true, "Here $p=3/2>1$."],
-      ["theorem", "$\\int_1^\\infty x^{-1}dx$ converges.", false, "The boundary case $p=1$ diverges logarithmically." ]],
+      ["theorem", tailConvergenceCheck],
+      ["theorem", tailDivergenceCheck]],
   ]],
 ]);

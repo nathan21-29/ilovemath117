@@ -69,8 +69,6 @@ button:disabled { cursor: default; }
 }
 @media (max-width: 420px) {
   .top { gap: 8px; padding: 10px 12px; }
-  .stats { gap: 8px; }
-  .stats .sl { max-width: 80px; text-align: right; }
   .stylepick select { max-width: 125px; }
   .actions { gap: 6px; }
   .actions .spacer { display: none; }

@@ -4,6 +4,8 @@ import { additionalTopics } from './coverage.js';
 import { math117Computation } from './computations.js';
 import { examQuestions } from './exam-questions.js';
 
+import { intermediateValueCheck, parityCheck, repeatedFactorCheck, trigSubstitutionCheck } from './equation-checks.js';
+
 const chapters = chaptersFromNotes([
   [1, "Conics", [
     ["Parabolas", 6, "In $y=a(x-h)^2+k$, the vertex is $(h,k)$. If $a\\lt 0$, the parabola opens downward.",
@@ -17,7 +19,7 @@ const chapters = chaptersFromNotes([
     ["Composition and inverses", 13, "Evaluate the inner function first in a composition. An inverse reverses the input-output pairing and requires a one-to-one function.",
       ["computation","If $f(x)=2x+1$ and $g(x)=x^2$, find $f(g(3))$.",19,"First $g(3)=9$, then $f(9)=19$."]],
     ["Parity", 16, "An even function satisfies $f(-x)=f(x)$. An odd function satisfies $f(-x)=-f(x)$. Both require a domain symmetric about zero.",
-      ["definition","The function $f(x)=x^3+x$ is even.",false,"Substitution gives $f(-x)=-f(x)$, so it is odd."]],
+      ["definition", parityCheck]],
   ]],
   [3, "Piecewise Functions", [
     ["Absolute value and unit step", 17, "Choose the piece using the input, then evaluate. Absolute value measures distance from zero. A unit step is zero before its threshold and one after it.",
@@ -25,7 +27,7 @@ const chapters = chaptersFromNotes([
   ]],
   [4, "Rational Functions", [
     ["Partial fractions", 23, "Start with a proper rational function, using polynomial division when needed. A repeated linear factor requires terms for each power of that factor.",
-      ["definition","A denominator of $(x-1)^2$ requires only a term of the form $\\frac{B}{(x-1)^2}$ in the general decomposition.",false,"The general form also includes $\\frac{A}{x-1}$."]],
+      ["definition", repeatedFactorCheck]],
   ]],
   [5, "Trigonometric Functions", [
     ["Hyperbolic and inverse functions", 25, "The hyperbolic cosine is $\\frac{e^x+e^{-x}}{2}$. Inverse trig functions use restricted ranges so each input has one output.",
@@ -39,7 +41,7 @@ const chapters = chaptersFromNotes([
   ]],
   [7, "Continuity", [
     ["Continuity and existence theorems", 49, "Continuity at $a$ requires $\\lim_{x\\to a} f(x)=f(a)$. On a closed interval, continuity guarantees extreme values and every value between the endpoint outputs.",
-      ["theorem","A function continuous on $[0,3]$ with $f(0)=-4$ and $f(3)=2$ must have a zero in $(0,3)$.",true,"Zero lies strictly between the endpoint values, so the Intermediate Value Theorem guarantees a root."]],
+      ["theorem", intermediateValueCheck]],
   ]],
   [8, "Derivatives", [
     ["Rules and implicit differentiation", 54, "The derivative is the limit of the difference quotient. For a composite function multiply by the inner derivative. When differentiating implicitly, treat $y$ as a function of $x$.",
@@ -67,7 +69,7 @@ const chapters = chaptersFromNotes([
   ]],
   [13, "More Integration Techniques", [
     ["Trig substitution and rational integrals", 117, "For $\\sqrt{a^2-x^2}$ with $a>0$, the substitution $x=a\\sin\\theta$ uses $1-\\sin^2\\theta=\\cos^2\\theta$. Rational integrals often reduce by division and partial fractions.",
-      ["theorem","The substitution $x=3\\sin\\theta$ can simplify $\\sqrt{9-x^2}$ on $[-3,3]$.",true,"With $\\theta\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$, the radical becomes $3\\cos\\theta$."]],
+      ["theorem", trigSubstitutionCheck]],
   ]],
   [14, "More Applications of Integration", [
     ["Arc length", 123, "For a smooth graph $y=f(x)$, arc length is $\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx$.",

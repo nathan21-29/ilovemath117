@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chapters, Rng, grade, parseEntry, katex } from './runtime.mjs';
-import { questionPool, defaultSections, parseQuestionHash, emptyStats, recordAttempt } from '../js/practice.js';
+import { questionPool, defaultSections, parseQuestionHash, recordQuestionAttempt } from '../js/practice.js';
 import { createStore } from '../js/storage.js';
 const { courses, getCourse, resolveCourse } = await import('../js/courses/index.js');
 
@@ -57,6 +57,39 @@ for (const { code, chapter } of courses.flatMap(course =>
   });
 }
 
+test('MATH 117 equation checks vary their formulas and include true and false cases', () => {
+  const checks = [
+    '1.5-theorem-2', '1.6-theorem-1', '2.2-definition-1', '3.2-theorem-1',
+    '3.3-theorem-2', '4.1-definition-1', '4.3-theorem-1', '5.4-theorem-1',
+    '7.1-theorem-1', '7.2-theorem-1', '8.6-theorem-2', '8.7-theorem-2',
+    '13.1-theorem-1', '15.3-theorem-1', '15.4-theorem-1', '15.4-theorem-2',
+  ];
+  const chapters = getCourse('math117').chapters;
+  for (const id of checks) {
+    const prompts = new Set();
+    const answers = new Set();
+    for (let sample = 0; sample < 40; sample++) {
+      const seed = String(sample);
+      const { generator } = parseQuestionHash('#' + id + '/' + seed, chapters);
+      const { prompt, answer } = generator.generate(new Rng(id + ':' + seed));
+      prompts.add(prompt);
+      answers.add(answer.correct);
+      if (id === '1.5-theorem-2') {
+        const equation = prompt.match(/\$x\^2([+-]\d+x)?\+(\d*)y\^2([+-]\d+y)?=(-?\d+)\$/);
+        assert.ok(equation, prompt);
+        const [, xTerm, yCoefficient, yTerm, rhs] = equation;
+        const coefficient = Number(yCoefficient || 1);
+        const xLinear = Number(xTerm?.slice(0, -1) ?? 0);
+        const yLinear = Number(yTerm?.slice(0, -1) ?? 0);
+        assert.ok(Number(rhs) + xLinear ** 2 / 4 + yLinear ** 2 / (4 * coefficient) > 0, prompt);
+        assert.equal(answer.correct, coefficient === 1 ? 0 : 1, prompt);
+      }
+    }
+    assert.ok(prompts.size >= 4, id);
+    assert.deepEqual(answers, new Set([0, 1]), id);
+  }
+});
+
 test('course-aware links preserve legacy MATH 115 links and carry new course IDs', () => {
   assert.deepEqual(courses.map(course => course.id), ['math115', 'math117', 'ece105']);
   assert.equal(resolveCourse('', '', 'ece105').id, 'ece105');
@@ -102,14 +135,15 @@ test('share links resolve cross-chapter questions and reject invalid targets', (
   for (const hash of ['', '#unknown/abc', '#1.1-subtract/', '#1.1-subtract/<img>']) assert.equal(parseQuestionHash(hash, chapters), null);
 });
 
-test('first-try statistics, per-section totals, streaks, and reset', () => {
-  const stats = emptyStats();
-  recordAttempt(stats, '1.1', true);
-  recordAttempt(stats, '1.1', true);
-  recordAttempt(stats, '2.1', false);
-  recordAttempt(stats, '2.1', true);
-  assert.deepEqual(stats, { attempted: 4, correct: 3, streak: 1, best: 2, bySection: { '1.1': { a: 2, c: 2 }, '2.1': { a: 2, c: 1 } } });
-  assert.deepEqual(emptyStats(), { attempted: 0, correct: 0, streak: 0, best: 0, bySection: {} });
+test('question progress upgrades a missed answer and keeps earlier successes', () => {
+  const stats = { bySection: { '1.1': { a: 2, c: 1 } } };
+  assert.equal(recordQuestionAttempt(stats, '1.1-subtract', false), true);
+  assert.equal(stats.byQuestion['1.1-subtract'], 'attempted');
+  assert.equal(recordQuestionAttempt(stats, '1.1-subtract', false), false);
+  assert.equal(recordQuestionAttempt(stats, '1.1-subtract', true), true);
+  assert.equal(recordQuestionAttempt(stats, '1.1-subtract', false), false);
+  assert.equal(recordQuestionAttempt(stats, '1.1-add', false), true);
+  assert.deepEqual(stats.byQuestion, { '1.1-subtract': 'correct', '1.1-add': 'attempted' });
 });
 
 test('each course has independent storage and denied storage is harmless', () => {

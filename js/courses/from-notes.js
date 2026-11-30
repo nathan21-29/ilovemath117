@@ -58,6 +58,7 @@ export function chaptersFromNotes(outline, {
             generate: rng => computationFactory(topic, rng, variant),
           });
         }
+        const variesBySeed = typeof statement === 'function';
         return {
           id: `${section}-${cat}-${check + 1}`,
           section,
@@ -65,12 +66,16 @@ export function chaptersFromNotes(outline, {
           ref: `PDF p. ${page}`,
           kind: cat === 'computation' ? 'numeric' : 'concept',
           cat,
-          generate() {
+          variesBySeed,
+          generate(rng) {
             const numeric = cat === 'computation';
+            const example = variesBySeed
+              ? statement(rng)
+              : { statement, correct, explanation };
             return {
-              prompt: numeric ? statement : `True or false? ${statement}`,
-              answer: numeric ? { type: 'number', expected: correct } : tf(correct),
-              solution: numeric ? explanation : `<b>${correct ? 'True' : 'False'}.</b> ${explanation}`,
+              prompt: numeric ? example.statement : `True or false? ${example.statement}`,
+              answer: numeric ? { type: 'number', expected: example.correct } : tf(example.correct),
+              solution: numeric ? example.explanation : `<b>${example.correct ? 'True' : 'False'}.</b> ${example.explanation}`,
               hint: notes,
             };
           },

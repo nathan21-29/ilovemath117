@@ -6,7 +6,7 @@ import { courses, resolveCourse } from './courses/index.js';
 import { createStore } from './storage.js';
 import { setupThemes } from './themes.js';
 import { setupQuestionImage } from './question-image.js';
-import { defaultSections, questionPool, parseQuestionHash, emptyStats, recordAttempt } from './practice.js';
+import { defaultSections, questionPool, parseQuestionHash, recordQuestionAttempt } from './practice.js';
 
 const $ = sel => document.querySelector(sel);
 const JXG = window.JXG;
@@ -26,8 +26,8 @@ const state = {
   topic: null,         // generator id when drilling a single topic
   open: new Set(),     // section ids whose topic lists are expanded
   q: null, gen: null, seed: null,
-  ctrl: null, attempted: false, done: false, revealed: false,
-  stats: store.get('stats', emptyStats()),
+  ctrl: null, done: false,
+  stats: store.get('stats', {}),
 };
 
 // Generator categories, as tagged in the chapter files.
@@ -107,6 +107,13 @@ function gensFor(sectionId) {
   return state.chapter.generators.filter(g => g.section === sectionId);
 }
 
+function questionMarker(id) {
+  const status = state.stats.byQuestion?.[id];
+  if (status === 'correct') return '<span role="img" aria-label="Answered correctly">✓</span>';
+  if (status === 'attempted') return '<span role="img" aria-label="Attempted without a correct answer">•</span>';
+  return '';
+}
+
 function renderSidebar() {
   const nav = $('#chapters');
   nav.innerHTML = '';
@@ -123,7 +130,6 @@ function renderSidebar() {
   list.innerHTML = '';
   list.classList.toggle('drilling', !!state.topic);
   for (const s of state.chapter.sections) {
-    const st = state.stats.bySection[s.id];
     const li = document.createElement('li');
     const drillHere = !!state.topic && gensFor(s.id).some(g => g.id === state.topic);
     if (drillHere) state.open.add(s.id);
@@ -134,12 +140,12 @@ function renderSidebar() {
       <div class="sechead">
         <label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-sec="${s.id}">
           <span class="sid">${s.id}</span><span class="stitle">${s.title}${s.optional ? ' <em>(optional)</em>' : ''}</span></label>
-        <span class="sstat" title="Correct on first try / attempted">${st ? `${st.c}/${st.a}` : ''}</span>
         <button class="expand" aria-expanded="${isOpen}" aria-label="Show topics in ${s.id}">${isOpen ? '▾' : '▸'}</button>
       </div>
       <ul class="topics"${isOpen ? '' : ' hidden'}>${gensFor(s.id).map(g => `
         <li><button class="topic${state.topic === g.id ? ' active' : ''}${state.cat !== 'all' && g.cat !== state.cat ? ' off' : ''}" data-topic="${g.id}">
-          <span>${g.title}</span><span class="kind" data-cat="${g.cat}">${g.kind === 'graph' ? 'visual' : g.cat === 'computation' ? '' : g.cat}</span>
+          <span class="topic-title">${g.title}</span><span class="kind" data-cat="${g.cat}">${g.kind === 'graph' ? 'visual' : g.cat === 'computation' ? '' : g.cat}</span>
+          <span class="topic-status">${questionMarker(g.id)}</span>
         </button></li>`).join('')}
       </ul>`;
     list.appendChild(li);
@@ -234,24 +240,6 @@ function setCat(cat, advance = true) {
   if (advance) nextQuestion();
 }
 
-// ---------- Stats ----------
-
-function renderStats() {
-  const s = state.stats;
-  $('#stat-correct').textContent = `${s.correct}/${s.attempted}`;
-  $('#stat-streak').textContent = s.streak;
-  $('#stat-best').textContent = s.best;
-}
-
-function record(ok) {
-  const s = state.stats, sec = state.gen.section;
-  recordAttempt(s, sec, ok);
-  store.set('stats', s);
-  renderStats();
-  const el = document.querySelector(`.sec input[data-sec="${sec}"]`)?.closest('.sechead')?.querySelector('.sstat');
-  if (el) el.textContent = `${s.bySection[sec].c}/${s.bySection[sec].a}`;
-}
-
 // ---------- Question flow ----------
 
 function nextQuestion() {
@@ -259,24 +247,31 @@ function nextQuestion() {
   if (!p.length) return showEmpty();
   let g = p[Math.floor(Math.random() * p.length)];
   if (p.length > 1 && state.gen && g.id === state.gen.id) g = p[(p.indexOf(g) + 1) % p.length];
-  loadQuestion(g, newSeed());
+  const previousPrompt = g.variesBySeed && g.id === state.gen?.id ? state.q?.prompt : undefined;
+  loadQuestion(g, newSeed(), 0, previousPrompt);
 }
 
-function loadQuestion(gen, seed, attempt = 0) {
+function loadQuestion(gen, seed, attempt = 0, previousPrompt) {
   questionImage?.reset();
   clearBoards();
   state.gen = gen;
-  state.seed = seed;
-  state.attempted = state.done = state.revealed = false;
+  state.done = false;
   let q;
-  try { q = gen.generate(new Rng(`${gen.id}:${seed}`)); }
+  try {
+    q = gen.generate(new Rng(`${gen.id}:${seed}`));
+    for (let reroll = 0; q.prompt === previousPrompt && reroll < 8; reroll++) {
+      seed = newSeed();
+      q = gen.generate(new Rng(`${gen.id}:${seed}`));
+    }
+  }
   catch (err) {
     console.error(err);
-    if (attempt < 2) return loadQuestion(gen, newSeed(), attempt + 1);
+    if (attempt < 2) return loadQuestion(gen, newSeed(), attempt + 1, previousPrompt);
     $('#q-title').textContent = 'This question could not load';
     $('#prompt').textContent = 'Choose a different topic or refresh the page to try again.';
     return;
   }
+  state.seed = seed;
   state.q = q;
   const url = new URL(location.href);
   if (course.id !== 'math115') url.searchParams.set('course', course.id);
@@ -349,7 +344,12 @@ function check() {
     return;
   }
   state.ctrl.mark(res.marks);
-  if (!state.attempted) { state.attempted = true; if (!state.revealed) record(res.ok); }
+  const questionId = state.gen.id;
+  if (recordQuestionAttempt(state.stats, questionId, res.ok)) {
+    store.set('stats', state.stats);
+    const marker = $(`.topic[data-topic="${CSS.escape(questionId)}"] .topic-status`);
+    if (marker) marker.innerHTML = questionMarker(questionId);
+  }
   if (res.ok) {
     state.done = true;
     fb.className = 'feedback good';
@@ -386,7 +386,6 @@ function showSolution() {
 }
 
 function reveal() {
-  if (!state.attempted) { state.attempted = true; state.revealed = true; record(false); }
   state.done = true;
   state.ctrl.lock();
   state.ctrl.reveal();
@@ -438,7 +437,6 @@ function init() {
   });
   if (state.cat !== 'all' && !CATS[state.cat]) state.cat = 'all';
   selectChapter(state.chapter);
-  renderStats();
 
   document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat)));
   setupThemes($('#style-select'), recolorBoards);
@@ -459,11 +457,9 @@ function init() {
   });
   $('#scrim').addEventListener('click', closeMenu);
   $('#btn-reset').addEventListener('click', () => {
-    state.stats = emptyStats();
+    state.stats = {};
     store.set('stats', state.stats);
-    // The current question becomes a fresh attempt after the explicit reset.
     if (state.gen) loadQuestion(state.gen, state.seed);
-    renderStats();
     renderSidebar();
   });
   $('#btn-copy').addEventListener('click', async () => {
